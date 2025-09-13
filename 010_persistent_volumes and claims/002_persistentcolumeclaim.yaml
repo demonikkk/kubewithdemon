@@ -1,0 +1,16 @@
+#-----PERSISTENT VOLUME CLAIM------
+
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: local-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: local-storage
+
+#To apply and claim the persistent volume:
+#kubectl apply -f persistentvolumeclaim.yaml

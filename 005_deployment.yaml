@@ -1,0 +1,36 @@
+#-------DEPLOYMENT------------
+#maintain replica set and ensures updates and rollouts
+
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: nginx-deployment
+  namespace: nginx
+spec:
+  replicas: 2
+  selector:
+   matchLabels:
+     app: nginx
+  template:
+    metadata:
+      name: nginx-pod
+      labels:
+        app: nginx
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:latest
+          ports:
+            - containerPort: 80  
+
+#apply deployment:
+#kubectl apply -f deploymwnt.yaml
+
+#To get deployments:
+#kubectl get deployments -n nginx
+
+#To scale and create multiple replicas:
+#kubectl scale deployments/nginx-deployment -n nginx --replicas=5
+
+#To rollout updates(like changing image version of nginx)
+#kubectl set image deployments/nginx-deployment -n nginx nginx=nginx:1.26.2

@@ -1,0 +1,9 @@
+#-----TO UNBOUND A PV FROM A PVC----------
+
+First delete the pvc
+then use this command: kubectl edit persistentvolumes nginx-pv
+then delete the ClaimRef completely invluding its content.
+then save and exit .
+
+check again the pv now it will bw in available state.
+

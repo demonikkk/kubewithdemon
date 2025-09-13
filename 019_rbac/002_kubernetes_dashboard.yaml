@@ -1,0 +1,35 @@
+#------KUBERNETES DASHBOARD--------
+#run this command to deploy dashboard:
+#kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.7.0/aio/deploy/recommended.yaml
+
+#create a service account and bind it to ClusterRole:
+kind: ServiceAccount
+apiVersion: v1
+metadata:
+  name: admin-user
+  namespace: kubernetes-dashboard
+
+---
+
+kind: ClusterRoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: admin-user-binding
+subjects:
+- name: admin-user
+  namespace: kubernetes-dashboard
+  kind: ServiceAccount
+roleRef:
+  name: cluster-admin
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+
+#Apply it: kubectl apply -f dashboard-admin.yaml
+
+#To access dashboard create token for the service account:
+#kubectl create token admin-user -n kbernetes-dashboard
+
+#Run this to access dashboard using port-forward:
+#sudo -E kubectl port-forward services/kubernetes-dashboard -n kubernetes-dashboard 8001:443 --address=0.0.0.0
+
+#open dashboard with http://<ec2-ip>:8001/  and enter the token to login

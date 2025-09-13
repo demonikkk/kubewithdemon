@@ -1,0 +1,22 @@
+#-------PERSISTENT VOLUMES--------
+
+kind: PersistentVolume
+apiVersion: v1
+metadata:
+  name: nginx-pv
+spec:
+  capacity:
+    storage: 1Gi
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: local-storage
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: /home/ubuntu/kirmada
+    type: DirectoryOrCreate
+
+#TO apply persistent Volume:
+#kubectl apply -f persistentvoloume.yaml
+
+#to get persistent volume:
+#kubectl get persistentvolumes

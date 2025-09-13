@@ -1,0 +1,23 @@
+#-----HELM-------
+
+#To install Helm use these commands:
+#curl -fsSL -o get_helm.sh https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3
+#chmod 700 get_helm.sh
+#./get_helm.sh
+
+#To create apache files through helm:
+#helm create apache-helm
+
+#To package the apache helm files:
+#helm package apache-helm
+
+#To run the apache-helm with name "dev-apache" and with namespace:
+#helm install dev-apache apache-helm-0.1.0.tgz -n kirmanda --create-namespace
+
+#To uninstall the things running in dev-apache:
+#helm uninstall dev-apache -n kirmanda
+
+#TO UPGRADE: change replicas and any change you want to made then 
+#helm package apache-helm
+#helm upgrade dev-apache apache-helm -n kirmanda
+

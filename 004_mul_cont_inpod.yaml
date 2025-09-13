@@ -1,0 +1,21 @@
+# To run multiple containers in  a pod:
+
+kind: Pod
+apiVersion: v1
+metadata:
+  name: nginx-pod
+  namespace: nginx
+spec:
+  containers:
+    - name: nginx
+      image: nginx:latest
+      ports:
+        - containerPort: 80
+    - name: ubuntu
+      image: ubuntu:<version>
+      ports:
+	      - containerPort:8080
+
+#To exec nginx container:
+#kubectl exec -it pods/nginx-pod -n nginx -c nginx -- bash
+#kubectl exec -it pods/nginx-pod -n nginx -c ubuntu -- bash

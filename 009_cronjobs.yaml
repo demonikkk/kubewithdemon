@@ -1,0 +1,49 @@
+#---------CRONJOBS-------- 
+#ensures a job runs at a specific schedule
+
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: minute-backup
+  namespace: nginx
+spec:
+  schedule: "*/1 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          name: minute-backup
+          labels:
+            app: minute-backup
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: backup-container
+              image: busybox
+              command:
+                - sh
+                - -c
+                - >
+                  cd /demo-data ;
+                  echo "my name is nikhil kumar" > kirmada.txt ;
+                  echo "work completed"
+              volumeMounts:
+                - name: data-volume
+                  mountPath: /demo-data
+          volumes:
+            - name: data-volume
+              hostPath:
+                path: /home/ubuntu//demo-data
+                type: DirectoryOrCreate
+ 
+#To start cronJobs: 
+#kubectl apply -f cronjob.yaml
+
+#to see cronjobs:
+#kubectl get cronjobs -n nginx
+
+#to see pods running in cronjobs:
+#kubectl get pods -n nginx
+
+#to see logs of the pod:
+#kubectl logs pod/<pod-name> -n nginx 

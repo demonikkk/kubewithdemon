@@ -1,0 +1,22 @@
+#TO CREATE A POD USING NAMESPACE USING YAML:
+
+kind: Pod
+apiVersion: v1
+metadata:
+  name: nginx-pod
+  namespace: nginx
+spec:
+  containers:
+    - name: nginx
+      image: nginx:latest
+      ports:
+        - containerPort: 80
+
+#To see pod:
+#kubectl get pods -n nginx
+
+#To exec in the pods:
+#kubectl exec -it pods/nginx-pod -n nginx -- bash
+
+#To describe pods:
+#kubectl describe pods/nginx-pod -n nginx -- bash

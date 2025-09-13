@@ -1,0 +1,33 @@
+#---------REPLICASET---------
+#ensures that a specified number of pod replicas are running.
+
+kind: ReplicaSet
+apiVersion: apps/v1
+metadata:
+  name: nginx-replicaset
+  namespace: nginx
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      name: nginx-pod
+      labels:
+        app: nginx
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+
+#TO apply replicaset:
+#kubectl apply -f replicaset.yaml
+
+#To see replicasets:
+#kubectl get replicasets -n nginx
+
+#To scale pods in replicasets:
+#kubectl scale replicasets/nginx-replicaset -n nginx --replicas=4

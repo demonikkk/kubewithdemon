@@ -1,0 +1,27 @@
+#-----VERTICAL POD AUTOSCALING-------
+kind: VerticalPodAutoscaler
+apiVersion: autoscaling.k8s.io/v1
+metadata:
+  name: vpa-apache
+  namespace: apache
+spec:
+  targetRef:
+    name: apache-deployment
+    apiVersion: apps/v1
+    kind: Deployment
+  updatePolicy:
+    updateMode: "Auto"
+
+#this vpa will scale apache and increase its cpu limit
+
+#after running all this, start a load-generator pod to test for scaling:
+#kubectl run -it --tty load-generator -n apache --image=busybox /bin/sh
+
+#run this command to generate load:
+#while true; do wget -qO- http://apache-service.apache.svc.cluster.local:8080; done;
+
+#To exec in the load-generator if u want to enter again :
+#kubectl exec -it pods/load-generator -n apache -- /bin/sh
+
+#To see vpa and monitor dor scaling:
+#watch kubectl get vpa -n apache

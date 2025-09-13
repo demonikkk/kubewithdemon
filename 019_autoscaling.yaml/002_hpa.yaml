@@ -1,0 +1,36 @@
+#-----HORIZONTAL POD AUTOSCALING-----------
+
+#Horizontal Pod Autoscaler for apache: 
+kind: HorizontalPodAutoscaler
+apiVersion:  autoscaling/v2
+metadata:
+  name: apache-hpa
+  namespace: apache
+spec:
+  scaleTargetRef:
+    name: apache-deployment
+    kind: Deployment
+    apiVersion: apps/v1
+  minReplicas: 1
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 5
+
+#this hpa will scale apache to 5 pods if the cpu utilization goes above 5 %
+
+#after running all this, start a load-generator pod to test for scaling:
+#kubectl run -it --tty load-generator -n apache --image=busybox /bin/sh
+
+#run this command to generate load:
+#while true; do wget -qO- http://apache-service.apache.svc.cluster.local; done;
+
+#To exec in the load-generator if u want to enter again :
+#kubectl exec -it pods/load-generator -n apache -- /bin/sh
+
+#to check for scaled pods:
+#kubectl get pods -n apache 

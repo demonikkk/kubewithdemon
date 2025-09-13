@@ -1,0 +1,58 @@
+#----ROLE BASE ACCESS CONTRTOL------
+
+#---------ROLES----------
+kind: Role
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: apache-manager
+  namespace: apache
+rules:
+  - apiGroups: ["", "apps"]
+    resources: ["pods", "deployments"]
+    verbs: ["get", "patch", "delete", "watch", "create"]
+
+#Apply to create Role: kubectl apply -f role.yaml
+
+#To see created Role: kubectl get roles -n apache
+
+---
+
+#----------SERVICE ACCOUNT-----------
+kind: ServiceAccount
+apiVersion: v1
+metadata:
+  name: apache-user
+  namespace: apache
+
+#To create a service account: kubectl apply -f serviceaccount.yaml
+
+#To see the created service account: kubectl get serviceaccounts -n apache
+
+---
+
+#-----------ROLE BINDING------------
+kind: RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: apache-manager-rolebinding
+  namespace: apache
+subjects:
+- name: apache-user
+  namespace: apache
+  kind: ServiceAccount
+roleRef:
+  name: apache-manager
+  kind: Role
+  apiGroup: rbac.authorization.k8s.io
+
+#Apply rolebinding to bind role and service account:
+#kubectl apply -f rolebinding.yaml
+
+#To see rolebinding: kubectl get rolebindings -n apache
+
+#RUN THESE COMMANDS TO CHECK THE ROLE IS WORKING PROPERLY
+#kubectl auth can-i get pods -n apache --as=system:serviceaccount:apache:apache-user
+#kubectl auth can-i get services -n apache --as=system:serviceaccount:apache:apache-user
+#kubectl auth can-i get deployments -n apache --as=system:serviceaccount:apache:apache-user
+
+

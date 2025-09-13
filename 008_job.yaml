@@ -1,0 +1,39 @@
+#-------JOB--------
+#a job role is to run a task to completion and then it ends
+
+kind: Job
+apiVersion: batch/v1
+metadata:
+  name: nginx-job
+  namespace: nginx
+spec:
+  completions: 1
+  parallelism: 1
+  template:
+    metadata:
+      name: nginx-job-pod
+      labels:
+        app: batch-job
+    spec:
+      containers:
+        - name: batch-container
+          image: busybox
+          command:
+            - sh
+            - -c
+            - >
+              echo "my name is nikhil kumar" ;
+              sleep 10
+      restartPolicy: Never
+
+#To apply job:
+#kubectl apply -f jobs.yaml
+
+#To see the job:
+#kubectl get jobs -n nginx
+
+#To see pods of the job:
+#kubectl get pods -n nginx
+
+#To see the logs of the job:
+#kubectl logs pods/<pod-name> -n nginx

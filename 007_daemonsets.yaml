@@ -1,0 +1,32 @@
+#----------DAEMONSETS----------
+#ensures a single pod run on every node of the cluster
+
+kind: DaemonSet
+apiVersion: apps/v1
+metadata:
+  name: nginx-daemonset
+  namespace: nginx
+spec:
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      name: nginx-daemon-pod
+      labels:
+        app: nginx
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+
+#TO apply daemonset:
+#kubectl apply -f daemonsets.yaml
+
+#To see daemonsets:
+#kubectl get daemonsets -n nginx
+
+#To see pods running on each node:
+#kubectl get pods -n nginx

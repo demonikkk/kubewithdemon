@@ -1,0 +1,45 @@
+#----ISTIO  MESH-----
+
+
+#Istall Istio cli:
+#curl -L https://istio.io/downloadIstio | sh -
+#cd istio-*
+#export PATH=$PWD/bin:$PATH
+
+#See Istio running Pods:
+#kubectl get pods -n istio-system
+
+#Enable injection for a namespace:
+#kubectl label namespace default istio-injection=enabled
+
+#get inside Istio downloaded sirectory:
+#cd istio-1.27.1/
+
+#apply sample website manifests:
+#kubectl apply -f samples/bookinfo/platform/kube/bookinfo.yaml
+#kubectl get all
+
+#Deploy Istio gateway:
+#kubectl apply -f samples/bookinfo/networking/bookinfo-gateway.yaml
+
+#To see gateway and service running:
+#kubectl get gateway
+#kubectl get svc -n istio-system
+
+#use port-forward to access istio-ingress:
+#kubectl port-forward -n istio-system svc/istio-ingressgateway 8080:80 --address=0.0.0.0
+
+#visit website by https://<ec2-ip>/8080/productpage
+
+#KIALI DASHBOARD:
+#Apply these to run kiali dashboard:
+#kubectl apply -f samples/addons/kiali.yaml
+#kubectl apply -f samples/addons/prometheus.yaml
+
+#Check Istio running pods:
+#kubectl get pods -n istio-system
+
+#Access Kiali Dashboard:
+#kubectl port-forward svc/kiali -n istio-system 20001:20001 --address=0.0.0.0
+
+#access it via: https://<ec2-ip>/20001/

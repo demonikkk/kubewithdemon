@@ -1,0 +1,21 @@
+#-----SERVICE-----
+
+kind: Service
+apiVersion: v1
+metadata:
+  name: nginx-service
+  namespace: nginx
+spec:
+  selector:
+    app: nginx
+  ports:
+    - protocol: TCP
+      port: 8080   #port exposed by service
+      targetPort: 80   # port exposed for pod
+  type: ClusterIP
+
+#To apply: kubectl apply -f service.yaml
+
+#to see all resources: kubectl get all -n nginx
+
+#For port-forwarding: sudo -E kubectl port-forward services/nginx-service -n nginx 81:8080 --address=0.0.0.0

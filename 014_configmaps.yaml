@@ -1,0 +1,18 @@
+#--CONFIGMAPS
+#TO SET VARIABLE WE CAN USE CONFIGMAPS
+
+kind: ConfigMap
+apiVersion: v1
+metadata:
+  name: mysql-configmap
+  namespace: kirmanda
+data:
+  MYSQL_DATABASE: kirmanda
+
+#We can use config map like this:
+#          env:
+#            - name: MYSQL_DATABASE
+#              valueFrom:
+#                configMapKeyRef:
+#                  name: mysql-configmap
+#                  key: MYSQL_DATABASE

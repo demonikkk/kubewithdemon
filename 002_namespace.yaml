@@ -1,0 +1,10 @@
+#CREATING NAMESPACE USING YAML:
+
+
+kind: Namespace
+apiVersion: v1
+metadata:
+  name: practice
+
+#To see the namespace:
+#kubectl get ns/namespace

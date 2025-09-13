@@ -1,0 +1,36 @@
+#---TAINTS---
+#A taint is applied on a Node, and it tells Kubernetes:
+#"Don’t schedule Pods here unless they can tolerate this condition."
+
+#ommsnd to apply taint:
+#kubectl taint node kirmanda-worker prod=true:NoSchedule
+
+#Command to remove taint from a node:
+#kubectl taint node kirmanda-worker prod=true:NoSchedule-
+
+#key=value → arbitrary label-like pair (e.g., env=prod)
+#effect can be:
+#NoSchedule → Pods without a matching toleration will not be scheduled on this Node.
+#PreferNoSchedule → Kubernetes tries not to schedule non-tolerating Pods, but it’s a soft restriction.
+#NoExecute → New non-tolerating Pods won’t be scheduled, and existing ones will be evicted.
+
+#---TOLERATIONS-----
+#A toleration is applied on a Pod. It says:
+#"I can tolerate a Node with this taint, so you can schedule me there."
+
+kind: Pod
+apiVersion: v1
+metadata:
+  name: nginx-pod
+  namespace: nginx
+spec:
+  containers:
+    - name: nginx
+      image: nginx:latest
+      ports:
+        - containerPort: 80
+  tolerations:
+    - key: "prod"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"

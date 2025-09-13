@@ -1,0 +1,34 @@
+#----USE PERSISTENT VOLUME IN PODS/ DEPLOYMENT/ JOBS ETC....------
+
+kind: CronJob
+apiVersion: batch/v1
+metadata:
+  name: nginx-cronjob
+  namespace: nginx
+spec:
+  schedule: "*/1 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          name: nginx-cronjob-pod
+          labels:
+            app: batch-job
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: cronjob-container
+              image: busybox:latest
+              command:
+                - sh
+                - -c
+                - >
+                  echo "my name is nikhil kumar" > /mounted/nikhil.txt ;
+                  echo "completed"
+              volumeMounts:
+                - name: mounted
+                  mountPath: /mounted
+          volumes:
+            - name: mounted
+              persistentVolumeClaim:
+                claimName: local-pvc

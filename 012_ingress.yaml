@@ -1,0 +1,36 @@
+#----INGRESS--------
+#Ingress is a resource that manages external access to services within a cluster — typically HTTP and HTTPS traffic.
+#Client → Ingress Controller → Matches Rule → Forwards to Correct Service → Pod(s)
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: kirmanda-ingress
+  namespace: kirmanda
+spec:
+  rules:
+  - http:
+      paths:
+      - pathType: Prefix
+        path: /breathefree/
+        backend:
+          service:
+            name: breathe-service
+            port:
+              number: 8080
+      - pathType: Prefix
+        path: /todo/
+        backend:
+          service:
+            name: notes-service
+            port:
+              number: 8081
+
+#To apply: kubectl apply -f ingress.yaml
+
+#Run this to apply ingress-nginx-controller:
+#kubectl apply -f https://kind.sigs.k8s.io/examples/ingress/deploy-ingress-nginx.yaml
+
+#to access containers from outside:
+#sudo -E kubectl port-forward services/ingress-nginx-controller -n ingress-nginx 81:80 --address=0.0.0.0
+#where 81 is ec2 port and ingress-nginx-controller is running on 80.

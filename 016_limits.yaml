@@ -1,0 +1,37 @@
+#-----LIMITS-----
+#limits are part of resource management and are used to define the maximum amount of CPU and memory a container can use.
+
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: notes-deployment
+  namespace: notes
+  labels:
+    app: notes-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: notes-app
+  template:
+    metadata:
+      name: notes-pod
+      labels:
+        app: notes-app
+    spec:
+      containers:
+        - name: notes-cont
+          image: demonikk/notes-app:v1
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 200m
+              memory: 256Mi
+
+#TO describe pods and see the limits of the container:
+# kubectl describe pods/notes-deployment-5588c8768f-v8pgk -n notes
+

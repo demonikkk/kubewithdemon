@@ -1,0 +1,40 @@
+#To create kind cluster of 4 nodes( 1 master node and 3 worker node)
+
+kind: CLuster
+apiVersion:kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    image: kindest/node:v1.31.2
+    extraPortMappings:
+      - containerPort: 80
+        hostPort: 80
+        protocol: TCP
+      - containerPort: 80
+        hostPort: 80
+        protocol: TCP
+  - role: worker
+    image: kindest/node:v1.31.2
+  - role: worker
+    image: kindest/node:v1.31.2
+  - role: worker
+    image: kindest/node:v1.31.2
+  
+
+#to create cluster:
+#kind create cluster --name kirmada --config=configuration.yaml
+
+#to get nodes of the cluster:
+#kubectl get nodes 
+
+#to get cluster info.:
+#kubectl cluster-info --context kind-kirmada
+
+#to set default get nodes output:
+#kubectl config use-context kind-kirmanda
+
+#to get output from different context:
+#kubectl get nodes -- context kind-kirmada
+
+#to delete cluster:
+#kubectl delete cluster kind-kirmada
+
